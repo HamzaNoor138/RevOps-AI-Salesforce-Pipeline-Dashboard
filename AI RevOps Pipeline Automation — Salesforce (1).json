@@ -1,0 +1,1153 @@
+{
+  "name": "AI RevOps Pipeline Automation — Salesforce",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "2a47c1b1-6504-4bd6-8929-f04a4236eb46",
+      "name": "Test Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "leads",
+              "type": "array",
+              "value": "={{ [\n  { \"name\": \"Sarah Johnson\", \"email\": \"sarah.johnson@techcorp.com\", \"phone\": \"+1-555-0101\", \"company\": \"TechCorp Solutions\", \"website\": \"https://techcorp.com\", \"city\": \"New York\", \"source\": \"LinkedIn\", \"budget\": \"75000\", \"timeline\": \"Q1 2024\", \"message\": \"Need CRM automation for sales team\", \"service_interest\": \"Salesforce Integration\" },\n  { \"name\": \"Michael Chen\", \"email\": \"m.chen@innovate.io\", \"phone\": \"+1-555-0102\", \"company\": \"Innovate Labs\", \"website\": \"https://innovate.io\", \"city\": \"Austin\", \"source\": \"Referral\", \"budget\": \"120000\", \"timeline\": \"Immediate\", \"message\": \"Looking for complete RevOps automation\", \"service_interest\": \"Full Pipeline Automation\" },\n  { \"name\": \"Emily Rodriguez\", \"email\": \"emily.r@startup.co\", \"phone\": \"+1-555-0103\", \"company\": \"Startup Co\", \"website\": \"https://startup.co\", \"city\": \"Los Angeles\", \"source\": \"Google Ads\", \"budget\": \"25000\", \"timeline\": \"Q3 2024\", \"message\": \"Small team needs basic automation\", \"service_interest\": \"Email Automation\" },\n  { \"name\": \"David Kim\", \"email\": \"david@enterprise.com\", \"phone\": \"+1-555-0104\", \"company\": \"Enterprise Systems\", \"website\": \"https://enterprise.com\", \"city\": \"Chicago\", \"source\": \"Conference\", \"budget\": \"200000\", \"timeline\": \"Q2 2024\", \"message\": \"Enterprise-level automation needed\", \"service_interest\": \"Multi-System Integration\" },\n  { \"name\": \"Lisa Anderson\", \"email\": \"lisa.anderson@growth.io\", \"phone\": \"+1-555-0105\", \"company\": \"Growth Partners\", \"website\": \"https://growth.io\", \"city\": \"Boston\", \"source\": \"Website Form\", \"budget\": \"60000\", \"timeline\": \"Q1 2024\", \"message\": \"Scale our sales operations\", \"service_interest\": \"Lead Qualification\" },\n  { \"name\": \"James Wilson\", \"email\": \"j.wilson@consulting.com\", \"phone\": \"+1-555-0106\", \"company\": \"Wilson Consulting\", \"website\": \"https://consulting.com\", \"city\": \"Seattle\", \"source\": \"Partner\", \"budget\": \"45000\", \"timeline\": \"Q2 2024\", \"message\": \"Automate client onboarding\", \"service_interest\": \"Workflow Automation\" },\n  { \"name\": \"Maria Garcia\", \"email\": \"maria@digital.agency\", \"phone\": \"+1-555-0107\", \"company\": \"Digital Agency Pro\", \"website\": \"https://digital.agency\", \"city\": \"Miami\", \"source\": \"Instagram\", \"budget\": \"35000\", \"timeline\": \"Q3 2024\", \"message\": \"Marketing automation integration\", \"service_interest\": \"Marketing Ops\" },\n  { \"name\": \"Robert Taylor\", \"email\": \"robert.t@finance.co\", \"phone\": \"+1-555-0108\", \"company\": \"Finance Solutions\", \"website\": \"https://finance.co\", \"city\": \"Denver\", \"source\": \"Email Campaign\", \"budget\": \"90000\", \"timeline\": \"Immediate\", \"message\": \"Compliance and reporting automation\", \"service_interest\": \"Data Integration\" },\n  { \"name\": \"Jennifer Lee\", \"email\": \"jen.lee@saas.startup\", \"phone\": \"+1-555-0109\", \"company\": \"SaaS Startup Inc\", \"website\": \"https://saas.startup\", \"city\": \"San Diego\", \"source\": \"Product Hunt\", \"budget\": \"55000\", \"timeline\": \"Q1 2024\", \"message\": \"Customer success automation\", \"service_interest\": \"Customer Journey\" },\n  { \"name\": \"Thomas Brown\", \"email\": \"thomas@retail.com\", \"phone\": \"+1-555-0110\", \"company\": \"Retail Innovations\", \"website\": \"https://retail.com\", \"city\": \"Portland\", \"source\": \"Trade Show\", \"budget\": \"80000\", \"timeline\": \"Q2 2024\", \"message\": \"Inventory and sales automation\", \"service_interest\": \"E-commerce Integration\" }\n] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cd0a7e0c-3430-4968-9ec8-5c98bf8780ae",
+      "name": "Sample Lead Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "leads",
+        "options": {}
+      },
+      "id": "b5ec9b28-d127-4907-95b2-955a2de30387",
+      "name": "Split Leads",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        400,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "ab496873-f8b7-4028-95d2-a3da38e74e1b",
+      "name": "Merge Leads",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        624,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "revops-lead-intake",
+        "options": {}
+      },
+      "id": "582abdfb-0fb1-40c6-80ad-fec8e73461a5",
+      "name": "Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        160
+      ],
+      "webhookId": "aae0cfa0-ebf4-4841-95e0-0d77f6f3632e"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const lead = $input.item.json.body || $input.item.json;\n\nconst normalized = {\n  name: (lead.name || \"\").trim(),\n  email: (lead.email || \"\").toLowerCase().trim(),\n  phone: (lead.phone || \"\").trim(),\n  company: (lead.company || \"\").trim(),\n  website: (lead.website || \"\").trim(),\n  city: (lead.city || \"\").trim(),\n  source: lead.source || \"Unknown\",\n  budget: parseFloat(String(lead.budget || \"0\").replace(/[^0-9.]/g, \"\")) || 0,\n  timeline: lead.timeline || \"\",\n  message: lead.message || \"\",\n  service_interest: lead.service_interest || \"\",\n  created_at: new Date().toISOString(),\n  status: \"New Lead\",\n  automation_source: \"n8n RevOps Sample\"\n};\n\nreturn normalized;"
+      },
+      "id": "8b8e99cf-085f-490e-97d9-47064140cdbb",
+      "name": "Normalize Lead Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.zerobounce.net/v2/validate",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "api_key",
+              "value": "YOUR_ZEROBOUNCE_API_KEY"
+            },
+            {
+              "name": "email",
+              "value": "={{$json.email}}"
+            },
+            {}
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "aec6b597-bcac-47d9-845a-ea8bb66a6e63",
+      "name": "Validate Email — ZeroBounce",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        816,
+        304
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const leadData = $(\"Normalize Lead Data\").item.json;\nconst validationResult = $input.item.json;\n\nif (validationResult && validationResult.status) {\n  return {\n    ...leadData,\n    email_status: validationResult.status,\n    email_validation_source: \"zerobounce\"\n  };\n} else {\n  return {\n    ...leadData,\n    email_status: \"valid\",\n    email_validation_source: \"mock\"\n  };\n}"
+      },
+      "id": "6dd3fc99-84ee-4a24-bcd1-1fb4211c06ec",
+      "name": "Mock Email Validation Fallback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 1,
+        "options": {
+          "conditionsUi": {
+            "conditionValues": [
+              {
+                "field": "Email",
+                "value": "={{ $json.email }}"
+              }
+            ]
+          },
+          "fields": "Id,Email,Status,Company,LastModifiedDate"
+        }
+      },
+      "id": "7323c7c2-e959-444b-a829-b2f31a8dae88",
+      "name": "Check Existing Lead",
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.1,
+      "position": [
+        1328,
+        288
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "1maIK4ojeWlBbmeS",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $(\"Check Existing Lead\").item.json.Id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0cef8e22-e9b4-48e3-bc36-d1e8b3a709d4",
+      "name": "Duplicate Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1536,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "leadId": "={{ $(\"Check Existing Lead\").item.json.Id }}",
+        "updateFields": {
+          "company": "={{ $(\"Mock Email Validation Fallback\").item.json.company }}",
+          "customFieldsUi": {
+            "customFieldsValues": [
+              {
+                "fieldId": "Budget__c",
+                "value": "={{ $(\"Mock Email Validation Fallback\").item.json.budget }}"
+              },
+              {
+                "fieldId": "Timeline__c",
+                "value": "={{ $(\"Mock Email Validation Fallback\").item.json.timeline }}"
+              },
+              {
+                "fieldId": "Last_Checked_At__c",
+                "value": "={{ $now.toISO() }}"
+              }
+            ]
+          },
+          "description": "={{ $(\"Mock Email Validation Fallback\").item.json.message }}"
+        }
+      },
+      "id": "a2b1999b-55d0-41d8-829d-4938947b4a08",
+      "name": "Update Existing Salesforce Lead",
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        272
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "1maIK4ojeWlBbmeS",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a RevOps AI assistant. Analyze this lead and return JSON only.\n\nReturn this exact structure:\n{\n  \"lead_score\": 0,\n  \"lead_temperature\": \"Hot | Warm | Cold\",\n  \"qualification_reason\": \"short reason\",\n  \"recommended_next_action\": \"short action\",\n  \"pipeline_stage\": \"New | Qualified | Meeting Requested | Nurture | Disqualified\"\n}\n\nScoring rules:\n- Higher budget means stronger score\n- Shorter timeline means higher urgency\n- Clear buying intent means stronger score\n- Relevant service interest means stronger score\n- Weak or unclear message means lower score\n\nLead data:\n{{ $json }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a RevOps AI assistant. Return only valid JSON matching the exact schema provided."
+        }
+      },
+      "id": "2ffcd22d-c9ad-43d8-bbb9-5d483835a5eb",
+      "name": "AI Lead Qualification",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1424,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "51f8b858-2a32-4860-aab3-468f093c26e4",
+      "name": "OpenAI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1424,
+        768
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "7NmHQxIycFvzu0du",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": {
+          "lead_score": 85,
+          "lead_temperature": "Hot",
+          "qualification_reason": "High budget and immediate timeline",
+          "recommended_next_action": "Schedule discovery call",
+          "pipeline_stage": "Qualified"
+        }
+      },
+      "id": "cf5a7712-4f49-4346-abdd-797c1cc4a39a",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1568,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const leadData = $(\"Mock Email Validation Fallback\").item.json;\nconst aiOutput = $input.item.json.output || {};\n\nreturn {\n  ...leadData,\n  lead_score: aiOutput.lead_score || 0,\n  lead_temperature: aiOutput.lead_temperature || \"Cold\",\n  qualification_reason: aiOutput.qualification_reason || \"Not qualified\",\n  recommended_next_action: aiOutput.recommended_next_action || \"Review manually\",\n  pipeline_stage: aiOutput.pipeline_stage || \"New\"\n};"
+      },
+      "id": "427ce6b5-c02d-46de-a7f1-252a0114e774",
+      "name": "Parse AI Qualification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.lead_score }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0e42d04c-8370-41f4-9cc5-0051bfbe3d4e",
+      "name": "Qualified Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2000,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "externalId": "Email",
+        "externalIdValue": "={{ $json.email }}",
+        "company": "={{ $json.company }}",
+        "lastname": "={{ $json.name.split(\" \").slice(-1)[0] || \"Unknown\" }}",
+        "additionalFields": {
+          "city": "={{ $json.city }}",
+          "customFieldsUi": {
+            "customFieldsValues": [
+              {
+                "fieldId": "Budget__c",
+                "value": "={{ $json.budget }}"
+              },
+              {
+                "fieldId": "Timeline__c",
+                "value": "={{ $json.timeline }}"
+              },
+              {
+                "fieldId": "Lead_Score__c",
+                "value": "={{ $json.lead_score }}"
+              },
+              {
+                "fieldId": "Lead_Temperature__c",
+                "value": "={{ $json.lead_temperature }}"
+              },
+              {
+                "fieldId": "Qualification_Reason__c",
+                "value": "={{ $json.qualification_reason }}"
+              },
+              {
+                "fieldId": "Recommended_Next_Action__c",
+                "value": "={{ $json.recommended_next_action }}"
+              },
+              {
+                "fieldId": "Pipeline_Stage__c",
+                "value": "={{ $json.pipeline_stage }}"
+              }
+            ]
+          },
+          "description": "={{ $json.message }}",
+          "email": "={{ $json.email }}",
+          "firstname": "={{ $json.name.split(\" \").slice(0, -1).join(\" \") || $json.name }}",
+          "leadSource": "={{ $json.source }}",
+          "phone": "={{ $json.phone }}",
+          "website": "={{ $json.website }}"
+        }
+      },
+      "id": "0157a4fa-d716-474c-8440-809daa27c745",
+      "name": "Create or Update Salesforce Lead",
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.1,
+      "position": [
+        2240,
+        576
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "1maIK4ojeWlBbmeS",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "name": "={{ $(\"Parse AI Qualification\").item.json.company }} - Automation Opportunity",
+        "closeDate": "={{ $now.plus({ days: 30 }).toFormat(\"yyyy-MM-dd\") }}",
+        "stageName": "Qualified",
+        "additionalFields": {
+          "amount": "={{ $(\"Parse AI Qualification\").item.json.budget }}",
+          "description": "={{ $(\"Parse AI Qualification\").item.json.message }}",
+          "leadSource": "={{ $(\"Parse AI Qualification\").item.json.source }}"
+        }
+      },
+      "id": "8ef2d2a8-36d4-447a-9b3c-de7aedf688b1",
+      "name": "Create Salesforce Opportunity",
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.1,
+      "position": [
+        2176,
+        272
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "1maIK4ojeWlBbmeS",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "hamzanoor438446@gmail.com",
+          "mode": "list",
+          "cachedResultName": "hamzanoor438446@gmail.com"
+        },
+        "limit": 1,
+        "timeMin": "={{ $now.toISO() }}",
+        "timeMax": "={{ $now.plus({ months: 3 }).toISO() }}",
+        "options": {
+          "query": "={{ $(\"Parse AI Qualification\").item.json.email }} OR {{ $(\"Parse AI Qualification\").item.json.company }}"
+        }
+      },
+      "id": "5059892d-c6a2-4673-a0ff-8e978d18a9e7",
+      "name": "Check Existing Meeting",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        2384,
+        272
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "YtfLLSVogMhM8RpB",
+          "name": "Google Calendar OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $(\"Check Existing Meeting\").item.json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5dbdf0af-77de-467b-8243-5f2ec6924d6c",
+      "name": "Meeting Already Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2608,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "leadId": "={{ $(\"Create or Update Salesforce Lead\").item.json.id }}",
+        "updateFields": {
+          "customFieldsUi": {
+            "customFieldsValues": [
+              {
+                "fieldId": "Status",
+                "value": "Meeting Already Scheduled"
+              }
+            ]
+          }
+        }
+      },
+      "id": "53d23a3d-c592-46ab-9163-24e92c9347ce",
+      "name": "Update Salesforce — Meeting Already Scheduled",
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1.1,
+      "position": [
+        2832,
+        128
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "1maIK4ojeWlBbmeS",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "<__PLACEHOLDER_VALUE__Calendly API URL (e.g., https://api.calendly.com/v2/scheduling_links)__>",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "72ac87fe-b7e6-4dc2-8019-e6e350e6a768",
+      "name": "Create Calendly Link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2832,
+        288
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const leadData = $(\"Parse AI Qualification\").item.json;\nconst calendlyResponse = $input.item.json;\n\nlet calendlyLink = \"https://calendly.com/yourname/automation-discovery-call\";\n\nif (calendlyResponse && calendlyResponse.resource && calendlyResponse.resource.booking_url) {\n  calendlyLink = calendlyResponse.resource.booking_url;\n}\n\nreturn {\n  ...leadData,\n  calendly_link: calendlyLink\n};"
+      },
+      "id": "0c28b9ca-d89b-40af-ae9a-14eecc858502",
+      "name": "Calendly Link Fallback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3072,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "Quick automation call",
+        "message": "=Hi {{ $json.name }},\n\nThanks for your interest. Based on your requirements, this looks like a good fit for an automation workflow discussion.\n\nYou can book a suitable time here:\n{{ $json.calendly_link }}\n\nRegards,\nMuhammad Hamza",
+        "options": {}
+      },
+      "id": "acff6e9d-9ca8-4e46-99d3-a84b1b37fae4",
+      "name": "Send Meeting Link Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3264,
+        272
+      ],
+      "webhookId": "3875682d-fabf-41ae-87d6-40e57db180e8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UFvkxU5vJJdrsVZ5",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0BEKB77M8A",
+          "mode": "list",
+          "cachedResultName": "new-leads"
+        },
+        "text": "=🎯 *New Qualified RevOps Lead*\n\n*Name:* {{ $(\"Parse AI Qualification\").item.json.name }}\n*Company:* {{ $(\"Parse AI Qualification\").item.json.company }}\n*Email:* {{ $(\"Parse AI Qualification\").item.json.email }}\n*Score:* {{ $(\"Parse AI Qualification\").item.json.lead_score }}\n*Budget:* ${{ $(\"Parse AI Qualification\").item.json.budget }}\n*Timeline:* {{ $(\"Parse AI Qualification\").item.json.timeline }}\n*Next Action:* {{ $(\"Parse AI Qualification\").item.json.recommended_next_action }}\n*Meeting Link:* {{ $(\"Calendly Link Fallback\").item.json.calendly_link }}\n*CRM Stage:* {{ $(\"Parse AI Qualification\").item.json.pipeline_stage }}",
+        "otherOptions": {}
+      },
+      "id": "76a75727-6ccb-4870-9e15-84c7c9b8beb3",
+      "name": "Notify Sales Team",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        3456,
+        272
+      ],
+      "webhookId": "4515f7e6-6434-486a-b0cb-b9dcadf6564f",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "wf8cbxyuxFIJZs8l",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1So52wS-bHjLGr9TV2ezizk_hdaGsetdCes1Mhtl0SyE",
+          "mode": "list",
+          "cachedResultName": "low score leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1So52wS-bHjLGr9TV2ezizk_hdaGsetdCes1Mhtl0SyE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Lead Tracking ( RevOps )",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $now.toFormat(\"yyyy-MM-dd HH:mm:ss\") }}",
+            "name": "={{ $(\"Parse AI Qualification\").item.json.name }}",
+            "email": "={{ $(\"Parse AI Qualification\").item.json.email }}",
+            "company": "={{ $(\"Parse AI Qualification\").item.json.company }}",
+            "source": "={{ $(\"Parse AI Qualification\").item.json.source }}",
+            "budget": "={{ $(\"Parse AI Qualification\").item.json.budget }}",
+            "lead_score": "={{ $(\"Parse AI Qualification\").item.json.lead_score }}",
+            "lead_temperature": "={{ $(\"Parse AI Qualification\").item.json.lead_temperature }}",
+            "pipeline_stage": "={{ $(\"Parse AI Qualification\").item.json.pipeline_stage }}",
+            "meeting_link_sent": "={{ $(\"Calendly Link Fallback\").item.json.calendly_link ? \"Yes\" : \"No\" }}",
+            "meeting_booked": "No",
+            "followup_sent": "No",
+            "crm_status": "={{ $(\"Create or Update Salesforce Lead\").item.json.success ? \"Updated\" : \"Created\" }}",
+            "pipeline_value": "={{ $(\"Parse AI Qualification\").item.json.budget }}",
+            "automation_status": "Completed"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_score",
+              "displayName": "lead_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_temperature",
+              "displayName": "lead_temperature",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pipeline_stage",
+              "displayName": "pipeline_stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meeting_link_sent",
+              "displayName": "meeting_link_sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meeting_booked",
+              "displayName": "meeting_booked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "followup_sent",
+              "displayName": "followup_sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "crm_status",
+              "displayName": "crm_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pipeline_value",
+              "displayName": "pipeline_value",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "automation_status",
+              "displayName": "automation_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "72b0c62a-0975-413f-8ccc-e4248afb9337",
+      "name": "Append Dashboard Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3648,
+        272
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pvPIlWFIeLUnTppQ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Find Leads & Varify and validate",
+        "height": 640,
+        "width": 1232,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -32,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "ba071585-3147-4c14-9d8c-f741cb06634d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Ai-Based Qualified Leads",
+        "height": 384,
+        "width": 1216,
+        "color": "#8DB8C3"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1248,
+        528
+      ],
+      "typeVersion": 1,
+      "id": "03dcfaaa-00b9-4858-bdd6-6414dc72702f",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Automate meeting calender",
+        "height": 352,
+        "width": 1472,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2352,
+        128
+      ],
+      "typeVersion": 1,
+      "id": "4aff1d2c-3429-4247-8a3f-4061262f65e3",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Test Workflow": {
+      "main": [
+        [
+          {
+            "node": "Sample Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Split Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Leads": {
+      "main": [
+        [
+          {
+            "node": "Merge Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Leads": {
+      "main": [
+        [
+          {
+            "node": "Normalize Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Merge Leads",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Normalize Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Validate Email — ZeroBounce",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Email — ZeroBounce": {
+      "main": [
+        [
+          {
+            "node": "Mock Email Validation Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock Email Validation Fallback": {
+      "main": [
+        [
+          {
+            "node": "Check Existing Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing Lead": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Lead?": {
+      "main": [
+        [
+          {
+            "node": "Update Existing Salesforce Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Lead Qualification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Lead Qualification": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Qualification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Lead Qualification",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Lead Qualification",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Qualification": {
+      "main": [
+        [
+          {
+            "node": "Qualified Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualified Lead?": {
+      "main": [
+        [
+          {
+            "node": "Create or Update Salesforce Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or Update Salesforce Lead": {
+      "main": [
+        [
+          {
+            "node": "Create Salesforce Opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Salesforce Opportunity": {
+      "main": [
+        [
+          {
+            "node": "Check Existing Meeting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing Meeting": {
+      "main": [
+        [
+          {
+            "node": "Meeting Already Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meeting Already Exists?": {
+      "main": [
+        [
+          {
+            "node": "Update Salesforce — Meeting Already Scheduled",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Calendly Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Calendly Link": {
+      "main": [
+        [
+          {
+            "node": "Calendly Link Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendly Link Fallback": {
+      "main": [
+        [
+          {
+            "node": "Send Meeting Link Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Meeting Link Email": {
+      "main": [
+        [
+          {
+            "node": "Notify Sales Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Sales Team": {
+      "main": [
+        [
+          {
+            "node": "Append Dashboard Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "29c86902-e6fa-4754-af97-439e9995ac4b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5a898462b961d07498ac6ad732987b59e0496218e05e9bcaf8697aae2830fe0c"
+  },
+  "nodeGroups": [],
+  "id": "wNtFshDV3XhbUKLR",
+  "tags": []
+}
