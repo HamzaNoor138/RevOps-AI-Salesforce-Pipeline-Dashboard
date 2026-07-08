@@ -13,8 +13,11 @@ A Next.js analytics dashboard for an AI-powered revenue operations pipeline. It 
 ## Tech Stack
 
 - [Next.js](https://nextjs.org) (App Router) + TypeScript
+- [Node.js](https://nodejs.org) runtime
 - [Tailwind CSS](https://tailwindcss.com)
 - [Recharts](https://recharts.org) for data visualization
+- [Supabase](https://supabase.com) — implemented for backend/database
+- Deployed on [Vercel](https://vercel.com)
 
 ## Getting Started
 
@@ -42,25 +45,12 @@ To reuse it, import the file into n8n and connect your own credentials (Salesfor
 - **If / Switch** — branching logic for duplicates, qualification, and meeting checks (`Duplicate Lead?`, `Qualified Lead?`, `Meeting Already Exists?`)
 - **Salesforce node** — creates/updates leads and opportunities (`Check Existing Lead`, `Update Existing Salesforce Lead`, `Create or Update Salesforce Lead`, `Create Salesforce Opportunity`, `Update Salesforce — Meeting Already`)
 - **AI Agent + OpenAI Model + Structured Output Parser** — scores and qualifies leads (`AI Lead Qualification`)
+- **Airtable** — stores qualified lead data (`Save Qualified Lead to Airtable`)
 - **Google Calendar** — checks for existing meetings (`Check Existing Meeting`)
 - **Calendly** — generates scheduling links, with a fallback path (`Create Calendly Link`, `Calendly Link Fallback`)
 - **Gmail** — sends the meeting link to the lead (`Send Meeting Link Email`)
 - **Slack** — notifies the sales team of new qualified leads (`Notify Sales Team`)
 - **Google Sheets** — appends a row to the reporting dashboard (`Append Dashboard Row`)
-
-## Project Structure
-
-```
-app/
-├── components/revops/   # Dashboard UI components + mock data
-├── leads/                # Lead management page
-├── meetings/             # Meeting tracking page
-├── pipeline/             # Investment pipeline page
-├── workflow/             # Automation workflow view
-└── revops-dashboard/     # Dashboard layout
-```
-
-> The dashboard currently runs on mock data (`app/components/revops/mockData.ts`) for demonstration purposes.
 
 ## License
 
